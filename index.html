@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kampala Cyber Journal</title>
+<style>
+:root{--bg:#0b0e13;--panel:rgba(255,255,255,.06);--border:rgba(255,255,255,.14);--text:#e8eaed;--muted:#9aa3af;--accent:#f5b301;--accent2:#38bdf8;--danger:#f87171}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(600px 400px at 15% 10%,rgba(56,189,248,.12),transparent 60%),radial-gradient(700px 500px at 85% 80%,rgba(245,179,1,.08),transparent 60%),linear-gradient(180deg,#0b0e13,#0d1117)}
+a{color:var(--accent2);text-decoration:none}
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(15,18,25,.65);border-bottom:1px solid var(--border)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-weight:700;font-size:1.1rem;cursor:pointer;display:flex;gap:8px;align-items:center}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.nav-links{display:flex;gap:14px;align-items:center}
+.nav-links a{color:var(--muted);font-size:.9rem;cursor:pointer}
+.btn{border:1px solid var(--border);background:var(--panel);color:var(--text);padding:9px 18px;border-radius:10px;cursor:pointer;font-size:.9rem;font-weight:600;transition:.2s;font-family:inherit}
+.btn:hover{background:rgba(255,255,255,.12)}
+.btn-accent{background:var(--accent);color:#111;border-color:transparent}
+.btn-accent:hover{background:#ffc72c}
+.btn-sm{padding:6px 12px;font-size:.8rem}
+.btn-danger{color:var(--danger);border-color:rgba(248,113,113,.4)}
+#userChip{display:none;align-items:center;gap:10px}
+#userEmail{font-size:.8rem;color:var(--muted);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{font-size:.65rem;padding:2px 8px;border-radius:20px;background:rgba(245,179,1,.15);color:var(--accent);border:1px solid rgba(245,179,1,.4);text-transform:uppercase;letter-spacing:.5px}
+.hero{padding:70px 0 46px;text-align:center}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15;margin-bottom:16px}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--muted);max-width:620px;margin:0 auto 26px}
+.tag-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.tag{font-size:.78rem;padding:6px 14px;border-radius:20px;border:1px solid var(--border);background:var(--panel);color:var(--muted)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:40px 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px;padding-bottom:60px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px;backdrop-filter:blur(10px);cursor:pointer;transition:.25s;display:flex;flex-direction:column;gap:12px}
+.card:hover{transform:translateY(-4px);border-color:rgba(245,179,1,.45);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.card .cat{font-size:.7rem;text-transform:uppercase;letter-spacing:1px;color:var(--accent2);font-weight:600}
+.card h3{font-size:1.12rem;line-height:1.35}
+.card p{color:var(--muted);font-size:.9rem;flex:1}
+.card .meta{font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between}
+.empty{color:var(--muted);text-align:center;padding:60px 0;grid-column:1/-1}
+#articleView{display:none;padding:48px 0 80px;max-width:760px;margin:0 auto}
+#articleView .cat{color:var(--accent2);text-transform:uppercase;font-size:.75rem;letter-spacing:1px;font-weight:600}
+#articleView h1{font-size:clamp(1.6rem,4vw,2.3rem);margin:10px 0}
+#articleView .meta{color:var(--muted);font-size:.85rem;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+#articleBody{white-space:pre-wrap;font-size:1.02rem;color:#d5d9e0}
+.back-link{cursor:pointer;color:var(--muted);font-size:.9rem;display:inline-block;margin-bottom:24px}
+.overlay{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(5,7,10,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:20px}
+.overlay.open{display:flex;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.glass{width:100%;max-width:420px;border-radius:20px;padding:34px 30px;position:relative;background:linear-gradient(145deg,rgba(120,128,140,.22),rgba(60,66,76,.28));backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.25);animation:pop .3s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.92) translateY(14px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.glass::before{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.14) 0%,transparent 40%)}
+.glass h2{font-size:1.4rem;margin-bottom:4px}
+.glass .sub{color:#c3c9d4;font-size:.86rem;margin-bottom:22px}
+.close-x{position:absolute;top:14px;right:16px;background:none;border:none;color:#cfd4dc;font-size:1.3rem;cursor:pointer;line-height:1}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:.8rem;color:#d6dae2;margin-bottom:6px;font-weight:500}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border-radius:11px;color:#fff;font-size:.92rem;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);outline:none;transition:.2s;font-family:inherit}
+.field input::placeholder,.field textarea::placeholder{color:#aab0bb}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);background:rgba(255,255,255,.14);box-shadow:0 0 0 3px rgba(245,179,1,.18)}
+.field select option{background:#1a1f27;color:#fff}
+.glass .btn-accent{width:100%;padding:13px;font-size:.95rem;margin-top:6px}
+.switch-line{text-align:center;font-size:.85rem;color:#c3c9d4;margin-top:18px}
+.switch-line a{color:var(--accent);cursor:pointer;font-weight:600}
+.form-msg{display:none;font-size:.83rem;padding:10px 12px;border-radius:10px;margin-bottom:14px}
+.form-msg.err{display:block;background:rgba(248,113,113,.14);border:1px solid rgba(248,113,113,.4);color:#fca5a5}
+.form-msg.ok{display:block;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.4);color:#86efac}
+.role-note{font-size:.75rem;color:#b8bec9;margin-top:14px;text-align:center;line-height:1.5}
+#adminPanel{display:none;padding:40px 0 80px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:820px){.admin-grid{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:26px;backdrop-filter:blur(10px)}
+.panel h3{margin-bottom:18px;font-size:1.1rem}
+.field textarea{min-height:200px;resize:vertical}
+.admin-list-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.admin-list-item .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.share-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:36px;padding-top:24px;border-top:1px solid var(--border)}
+.share-bar .lbl{font-size:.85rem;color:var(--muted);margin-right:4px}
+.share-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;font-size:.85rem;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--panel);color:var(--text);transition:.2s;font-family:inherit;text-decoration:none}
+.share-btn:hover{transform:translateY(-2px)}
+.share-btn.wa:hover{border-color:#25d366;color:#25d366}
+.share-btn.x:hover{border-color:#e7e9ea;color:#e7e9ea}
+.share-btn.li:hover{border-color:#0a66c2;color:#4a9eda}
+.share-btn.fb:hover{border-color:#1877f2;color:#5b9bf5}
+.share-btn.cp:hover{border-color:var(--accent);color:var(--accent)}
+footer{border-top:1px solid var(--border);padding:32px 0;text-align:center;color:var(--muted);font-size:.85rem}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);z-index:200;background:rgba(30,35,44,.9);backdrop-filter:blur(12px);border:1px solid var(--border);color:var(--text);padding:12px 22px;border-radius:12px;font-size:.88rem;transition:.35s;opacity:0}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+@media(max-width:640px){.hide-mobile{display:none}.hero{padding:48px 0 32px}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+    <div class="brand" onclick="showHome()"><span class="dot"></span>Kampala Cyber Journal</div>
+    <div class="nav-links">
+      <a onclick="showHome()" class="hide-mobile">Home</a>
+      <a id="adminLink" style="display:none" onclick="showAdmin()">Admin Panel</a>
+      <button class="btn btn-sm" id="loginBtn" onclick="openModal('login')">Log in</button>
+      <button class="btn btn-sm btn-accent" id="signupBtn" onclick="openModal('signup')">Sign up</button>
+      <div id="userChip">
+        <span class="badge" id="roleBadge" style="display:none">Admin</span>
+        <span id="userEmail"></span>
+        <button class="btn btn-sm" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="homeView">
+  <section class="hero container">
+    <h1>Covering Uganda's <span>Digital Future</span></h1>
+    <p>Cybersecurity news, digital rights, tech policy and practical guides — written for Kampala and beyond.</p>
+    <div class="tag-row">
+      <span class="tag">Cybersecurity</span><span class="tag">Digital Rights</span>
+      <span class="tag">Tech Policy</span><span class="tag">Mobile Money Safety</span><span class="tag">Tutorials</span>
+    </div>
+  </section>
+  <section class="container">
+    <div class="section-title"><h2>Latest Articles</h2></div>
+    <div class="grid" id="articlesGrid"><div class="empty">Loading articles...</div></div>
+  </section>
+</main>
+
+<section id="articleView" class="container">
+  <span class="back-link" onclick="showHome()">&larr; Back to all articles</span>
+  <div class="cat" id="avCat"></div>
+  <h1 id="avTitle"></h1>
+  <div class="meta" id="avMeta"></div>
+  <div id="articleBody"></div>
+  <div class="share-bar">
+    <span class="lbl">Share this article:</span>
+    <a class="share-btn wa" id="shareWa" target="_blank" rel="noopener">&#128172; WhatsApp</a>
+    <a class="share-btn x" id="shareX" target="_blank" rel="noopener">&#120143; Twitter</a>
+    <a class="share-btn li" id="shareLi" target="_blank" rel="noopener">in LinkedIn</a>
+    <a class="share-btn fb" id="shareFb" target="_blank" rel="noopener">f Facebook</a>
+    <button class="share-btn cp" onclick="copyArticleLink()">&#128279; Copy link</button>
+  </div>
+</section>
+
+<section id="adminPanel" class="container">
+  <div class="section-title"><h2>Admin Panel</h2><span class="badge">Admin only</span></div>
+  <div class="admin-grid">
+    <div class="panel">
+      <h3>Publish New Article</h3>
+      <div class="form-msg" id="pubMsg"></div>
+      <div class="field"><label>Title</label><input id="pTitle" placeholder="e.g. How to Secure Your Mobile Money Account"></div>
+      <div class="field"><label>Category</label>
+        <select id="pCat">
+          <option>Cybersecurity News</option><option>Digital Rights Uganda</option>
+          <option>Tech Policy and Law</option><option>Tutorials and Guides</option><option>Opinion</option>
+        </select></div>
+      <div class="field"><label>Excerpt (short summary)</label><input id="pExcerpt" placeholder="One or two sentences shown on the homepage"></div>
+      <div class="field"><label>Body</label><textarea id="pBody" placeholder="Write your article here..."></textarea></div>
+      <button class="btn btn-accent" style="width:100%" onclick="publishArticle()">Publish Article</button>
+    </div>
+    <div class="panel">
+      <h3>Manage Articles</h3>
+      <div id="adminList"><p style="color:var(--muted);font-size:.88rem">Loading...</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="overlay" id="loginOverlay">
+  <div class="glass">
+    <button class="close-x" onclick="closeModals()">&#10005;</button>
+    <h2>Welcome back</h2>
+    <p class="sub">Log in to Kampala Cyber Journal</p>
+    <div class="form-msg" id="loginMsg"></div>
+    <div class="field"><label>Email</label><input type="email" id="liEmail" placeholder="you@example.com"></div>
+    <div class="field"><label>Password</label><input type="password" id="liPass" placeholder="********"></div>
+    <button class="btn btn-accent" id="loginSubmit" onclick="doLogin()">Log in</button>
+    <p class="switch-line">No account yet? <a onclick="openModal('signup')">Sign up free</a></p>
+    <p class="role-note">Admins and readers use the same form — your role is detected automatically after login.</p>
+  </div>
+</div>
+
+<div class="overlay" id="signupOverlay">
+  <div class="glass">
+    <button class="close-x" onclick="closeModals()">&#10005;</button>
+    <h2>Create your account</h2>
+    <p class="sub">Join the Kampala Cyber Journal community</p>
+    <div class="form-msg" id="signupMsg"></div>
+    <div class="field"><label>Display name</label><input id="suName" placeholder="e.g. Amina K."></div>
+    <div class="field"><label>Email</label><input type="email" id="suEmail" placeholder="you@example.com"></div>
+    <div class="field"><label>Password (min 6 characters)</label><input type="password" id="suPass" placeholder="********"></div>
+    <button class="btn btn-accent" id="signupSubmit" onclick="doSignup()">Sign up</button>
+    <p class="switch-line">Already registered? <a onclick="openModal('login')">Log in</a></p>
+    <p class="role-note">New accounts are readers by default. Admin access is granted privately by the site owner.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="container">&copy; <span id="yr"></span> Kampala Cyber Journal - Independent tech journalism from Uganda</div>
+</footer>
+<div id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ==== Supabase connection — CONFIGURED ==== */
+const SUPABASE_URL  = "https://vtlemkwwspojrzlxyetu.supabase.co";
+const SUPABASE_ANON = "sb_publishable_mSmHr0_jepouMVj64iqvnQ_OyP6_5_z";
+
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+let currentUser = null, isAdmin = false, articlesCache = [];
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const $ = id => document.getElementById(id);
+function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),3200); }
+function msg(id,text,type){ const el=$(id); el.textContent=text; el.className='form-msg '+type; }
+function esc(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+function fmtDate(iso){ return new Date(iso).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); }
+
+function openModal(which){ closeModals(); $(which+'Overlay').classList.add('open'); document.body.style.overflow='hidden'; }
+function closeModals(){ document.querySelectorAll('.overlay').forEach(o=>o.classList.remove('open')); document.body.style.overflow=''; }
+document.querySelectorAll('.overlay').forEach(o=>o.addEventListener('click',e=>{ if(e.target===o) closeModals(); }));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModals(); });
+
+function showHome(){ history.replaceState(null,'',location.pathname); $('homeView').style.display='block'; $('articleView').style.display='none'; $('adminPanel').style.display='none'; window.scrollTo(0,0); }
+function showAdmin(){
+  if(!isAdmin){ toast('Admin access required'); return; }
+  $('homeView').style.display='none'; $('articleView').style.display='none'; $('adminPanel').style.display='block';
+  renderAdminList(); window.scrollTo(0,0);
+}
+
+/* ---- social sharing ---- */
+function articleUrl(id){
+  const base = location.href.split('?')[0].split('#')[0];
+  return base + '?article=' + encodeURIComponent(id);
+}
+function setupShare(a){
+  const url = articleUrl(a.id);
+  const text = a.title + ' — Kampala Cyber Journal';
+  const u = encodeURIComponent(url), t = encodeURIComponent(text);
+  $('shareWa').href = 'https://wa.me/?text=' + t + '%0A' + u;
+  $('shareX').href  = 'https://twitter.com/intent/tweet?text=' + t + '&url=' + u;
+  $('shareLi').href = 'https://www.linkedin.com/sharing/share-offsite/?url=' + u;
+  $('shareFb').href = 'https://www.facebook.com/sharer/sharer.php?u=' + u;
+}
+function copyArticleLink(){
+  const a = articlesCache.find(x => $('avTitle').textContent === x.title);
+  const url = a ? articleUrl(a.id) : location.href;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(()=>toast('Link copied! Paste it anywhere')).catch(()=>fallbackCopy(url));
+  } else fallbackCopy(url);
+}
+function fallbackCopy(url){
+  const ta=document.createElement('textarea'); ta.value=url; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand('copy'); toast('Link copied!'); }catch(e){ prompt('Copy this link:',url); }
+  document.body.removeChild(ta);
+}
+
+function openArticle(id){
+  const a = articlesCache.find(x=>x.id===id); if(!a) return;
+  $('avCat').textContent=a.category; $('avTitle').textContent=a.title;
+  $('avMeta').textContent='By '+(a.author_name||'KCJ Editor')+' - '+fmtDate(a.created_at);
+  $('articleBody').textContent=a.body;
+  setupShare(a);
+  history.replaceState(null,'','?article='+encodeURIComponent(a.id));
+  $('homeView').style.display='none'; $('adminPanel').style.display='none'; $('articleView').style.display='block';
+  window.scrollTo(0,0);
+}
+
+async function doSignup(){
+  const name=$('suName').value.trim(), email=$('suEmail').value.trim(), pass=$('suPass').value;
+  if(!name||!email||pass.length<6){ msg('signupMsg','Fill all fields - password needs 6+ characters.','err'); return; }
+  $('signupSubmit').disabled=true; $('signupSubmit').textContent='Creating account...';
+  const { data, error } = await sb.auth.signUp({ email, password:pass, options:{ data:{ display_name:name } } });
+  $('signupSubmit').disabled=false; $('signupSubmit').textContent='Sign up';
+  if(error){ msg('signupMsg',error.message,'err'); return; }
+  if(data.session){ closeModals(); toast('Welcome, '+name+'!'); await refreshSession(); }
+  else msg('signupMsg','Account created! Check your email to confirm, then log in.','ok');
+}
+async function doLogin(){
+  const email=$('liEmail').value.trim(), pass=$('liPass').value;
+  if(!email||!pass){ msg('loginMsg','Enter your email and password.','err'); return; }
+  $('loginSubmit').disabled=true; $('loginSubmit').textContent='Logging in...';
+  const { error } = await sb.auth.signInWithPassword({ email, password:pass });
+  $('loginSubmit').disabled=false; $('loginSubmit').textContent='Log in';
+  if(error){ msg('loginMsg',error.message,'err'); return; }
+  closeModals(); await refreshSession();
+  toast(isAdmin ? 'Logged in as Admin' : 'Welcome back!');
+}
+async function logout(){ await sb.auth.signOut(); await refreshSession(); showHome(); toast('Logged out'); }
+
+async function refreshSession(){
+  const { data:{ user } } = await sb.auth.getUser();
+  currentUser = user; isAdmin = false;
+  if(user){
+    const { data:prof } = await sb.from('profiles').select('role').eq('id',user.id).single();
+    isAdmin = prof && prof.role === 'admin';
+    $('loginBtn').style.display='none'; $('signupBtn').style.display='none';
+    $('userChip').style.display='flex'; $('userEmail').textContent=user.email;
+    $('roleBadge').style.display = isAdmin?'inline-block':'none';
+    $('adminLink').style.display = isAdmin?'inline':'none';
+  } else {
+    $('loginBtn').style.display='inline-block'; $('signupBtn').style.display='inline-block';
+    $('userChip').style.display='none'; $('adminLink').style.display='none';
+  }
+}
+
+async function loadArticles(){
+  const { data, error } = await sb.from('articles').select('*').order('created_at',{ascending:false});
+  if(error){ $('articlesGrid').innerHTML='<div class="empty">Could not load articles. Add your Supabase keys and run the SQL setup first.</div>'; return; }
+  articlesCache = data||[];
+  renderGrid();
+}
+function cardHTML(a){
+  return `<article class="card" onclick="openArticle('${a.id}')">
+    <span class="cat">${esc(a.category)}</span>
+    <h3>${esc(a.title)}</h3>
+    <p>${esc(a.excerpt)}</p>
+    <div class="meta"><span>${esc(a.author_name||'KCJ Editor')}</span><span>${fmtDate(a.created_at)}</span></div>
+  </article>`;
+}
+function renderGrid(){
+  const g=$('articlesGrid');
+  if(!articlesCache.length){ g.innerHTML='<div class="empty">No articles yet - the first story is coming soon.</div>'; return; }
+  g.innerHTML = articlesCache.map(cardHTML).join('');
+}
+async function publishArticle(){
+  if(!isAdmin){ toast('Admin access required'); return; }
+  const title=$('pTitle').value.trim(), category=$('pCat').value,
+        excerpt=$('pExcerpt').value.trim(), body=$('pBody').value.trim();
+  if(!title||!excerpt||!body){ msg('pubMsg','Title, excerpt and body are all required.','err'); return; }
+  const { data:prof } = await sb.from('profiles').select('display_name').eq('id',currentUser.id).single();
+  const { error } = await sb.from('articles').insert({ title, category, excerpt, body, author_name:(prof&&prof.display_name)||'KCJ Editor' });
+  if(error){ msg('pubMsg',error.message,'err'); return; }
+  msg('pubMsg','Article published!','ok');
+  $('pTitle').value=''; $('pExcerpt').value=''; $('pBody').value='';
+  await loadArticles(); renderAdminList();
+}
+function adminItemHTML(a){
+  return `<div class="admin-list-item"><span class="t">${esc(a.title)}</span>
+    <button class="btn btn-sm btn-danger" onclick="deleteArticle('${a.id}')">Delete</button></div>`;
+}
+function renderAdminList(){
+  const el=$('adminList');
+  if(!articlesCache.length){ el.innerHTML='<p style="color:var(--muted);font-size:.88rem">Nothing published yet.</p>'; return; }
+  el.innerHTML = articlesCache.map(adminItemHTML).join('');
+}
+async function deleteArticle(id){
+  if(!isAdmin || !confirm('Delete this article permanently?')) return;
+  const { error } = await sb.from('articles').delete().eq('id',id);
+  if(error){ toast(error.message); return; }
+  toast('Article deleted'); await loadArticles(); renderAdminList();
+}
+
+(async function init(){
+  await refreshSession(); await loadArticles();
+  const pid = new URLSearchParams(location.search).get('article');
+  if(pid && articlesCache.some(a=>a.id===pid)) openArticle(pid);
+})();
+sb.auth.onAuthStateChange(()=>refreshSession());
+</script>
+</body>
+</html>
