@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kampala Cyber Journal — Uganda's Digital Future</title>
+<meta name="description" content="Cybersecurity news, digital rights, tech policy and practical guides from Kampala, Uganda.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#07090d; --bg:#0b0e14; --surface:rgba(255,255,255,.055); --surface2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.13); --line2:rgba(255,255,255,.22);
+  --text:#eef1f6; --muted:#a4adbb; --faint:#7c8595;
+  --gold:#ffc233; --gold-deep:#f5a300; --red:#ff5d5d; --red-deep:#e5484d;
+  --cyan:#3fd8f6; --green:#6ee7a0; --violet:#c99aff; --warn:#fbbf24;
+  --r:16px; --nav-h:64px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.brand{font-family:'Space Grotesk','Inter',sans-serif}
+a{color:var(--cyan);text-decoration:none}
+button{font-family:inherit}
+::selection{background:rgba(255,194,51,.32)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#0a0d12}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--gold-deep),var(--red-deep));border-radius:8px;border:2px solid #0a0d12}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--gold),var(--cyan))}
+*{scrollbar-width:thin;scrollbar-color:#f5a300 #0a0d12}
+
+/* atmosphere */
+body::before{content:"";position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(900px 620px at 82% -8%,rgba(255,163,0,.14),transparent 62%),
+  radial-gradient(760px 560px at -10% 22%,rgba(63,216,246,.11),transparent 60%),
+  radial-gradient(700px 520px at 55% 108%,rgba(229,72,77,.10),transparent 62%),
+  linear-gradient(180deg,#0a0d13,#0b0e14 40%,#0a0c11)}
+.orb{position:fixed;z-index:-2;border-radius:50%;filter:blur(90px);opacity:.5;pointer-events:none;will-change:transform}
+.orb.a{width:420px;height:420px;left:-140px;top:8%;background:radial-gradient(circle,rgba(63,216,246,.22),transparent 70%);animation:driftA 30s ease-in-out infinite alternate}
+.orb.b{width:520px;height:520px;right:-180px;top:-120px;background:radial-gradient(circle,rgba(255,178,36,.20),transparent 70%);animation:driftB 36s ease-in-out infinite alternate}
+.orb.c{width:380px;height:380px;left:38%;bottom:-160px;background:radial-gradient(circle,rgba(229,72,77,.16),transparent 70%);animation:driftC 42s ease-in-out infinite alternate}
+@keyframes driftA{to{transform:translate(120px,90px) scale(1.15)}}
+@keyframes driftB{to{transform:translate(-140px,120px) scale(.9)}}
+@keyframes driftC{to{transform:translate(-100px,-80px) scale(1.2)}}
+body::after{content:"";position:fixed;inset:0;z-index:2147483000;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){.orb,.ticker-track,.beacon,.rise,.reveal{animation:none!important;transition:none!important}}
+
+.container{max-width:1140px;margin:0 auto;padding:0 22px}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:var(--nav-h);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(10,13,19,.72);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:var(--nav-h)}
+.brand{font-weight:700;font-size:1.08rem;letter-spacing:.2px;color:var(--text);cursor:pointer;display:flex;gap:10px;align-items:center;background:none;border:none}
+.brand .flag{display:flex;flex-direction:column;width:16px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px var(--line2)}
+.brand .flag i{height:4px;display:block}
+.brand .flag i:nth-child(1){background:#111}
+.brand .flag i:nth-child(2){background:var(--gold)}
+.brand .flag i:nth-child(3){background:var(--red-deep)}
+.brand em{font-style:normal;color:var(--gold)}
+.nav-links{display:flex;gap:14px;align-items:center}
+.nav-link{color:var(--muted);font-size:.9rem;cursor:pointer;background:none;border:none;padding:6px 2px;border-bottom:2px solid transparent;transition:.2s}
+.nav-link:hover{color:var(--text)}
+.nav-link.active{color:var(--gold);border-bottom-color:var(--gold)}
+#navClock{font-size:.76rem;color:var(--faint);letter-spacing:.6px;font-variant-numeric:tabular-nums;padding-right:6px;border-right:1px solid var(--line)}
+.btn{border:1px solid var(--line2);background:var(--surface);color:var(--text);padding:9px 18px;border-radius:10px;cursor:pointer;font-size:.9rem;font-weight:600;transition:.18s}
+.btn:hover{background:var(--surface2);transform:translateY(-1px)}
+.btn:active{transform:scale(.98)}
+.btn-accent{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#171204;border-color:transparent;box-shadow:0 4px 18px rgba(245,163,0,.25)}
+.btn-accent:hover{background:linear-gradient(135deg,#ffd166,var(--gold));box-shadow:0 6px 24px rgba(245,163,0,.4)}
+.btn-sm{padding:6px 12px;font-size:.8rem}
+.btn-danger{color:var(--red);border-color:rgba(255,93,93,.4)}
+.btn-danger:hover{background:rgba(229,72,77,.12)}
+.btn-warn{color:var(--warn);border-color:rgba(251,191,36,.4)}
+.btn-warn:hover{background:rgba(251,191,36,.1)}
+.btn[disabled]{opacity:.55;cursor:wait;transform:none}
+#userChip{display:none;align-items:center;gap:10px}
+#userEmail{font-size:.8rem;color:var(--muted);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{font-size:.64rem;padding:2px 9px;border-radius:20px;background:rgba(255,194,51,.14);color:var(--gold);border:1px solid rgba(255,194,51,.45);text-transform:uppercase;letter-spacing:.8px;font-weight:700}
+#progressBar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold),var(--red));transition:width .1s linear;box-shadow:0 0 10px rgba(255,194,51,.6)}
+
+/* ticker */
+.ticker{margin-top:var(--nav-h);border-bottom:1px solid var(--line);background:rgba(255,255,255,.025);overflow:hidden;position:relative}
+.ticker::before{content:"THE WIRE";position:absolute;left:0;top:0;bottom:0;z-index:2;display:flex;align-items:center;padding:0 14px;font-size:.62rem;font-weight:700;letter-spacing:2px;color:#171204;background:linear-gradient(135deg,var(--gold),var(--gold-deep))}
+.ticker-track{display:flex;width:max-content;animation:tick 55s linear infinite;padding:9px 0}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker-track span{font-size:.78rem;color:var(--muted);white-space:nowrap;padding:0 26px;border-right:1px solid var(--line)}
+.ticker-track span b{color:var(--cyan);font-weight:600;margin-right:8px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* hero */
+.hero{padding:76px 0 0;text-align:center;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.7rem;letter-spacing:3px;color:var(--gold);font-weight:700;text-transform:uppercase;margin-bottom:18px}
+.kicker::before,.kicker::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));display:block}
+.kicker::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.hero h1{font-size:clamp(2.2rem,5.6vw,3.7rem);line-height:1.08;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.hero h1 .grad{background:linear-gradient(100deg,var(--gold) 10%,var(--red) 55%,var(--cyan) 105%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:640px;margin:0 auto 26px;font-size:1.04rem}
+.hero-meta{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;font-size:.8rem;color:var(--faint);margin-bottom:8px}
+.hero-meta b{color:var(--text);font-weight:600}
+.hero-meta .dotsep{color:var(--gold)}
+.skyline{display:block;width:100%;height:auto;margin-top:26px;opacity:.9}
+.beacon{animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.rise{opacity:0;transform:translateY(18px);animation:rise .7s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* toolbar */
+.toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:34px 0 6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;flex:1;min-width:260px}
+.chip{font-size:.78rem;padding:7px 14px;border-radius:20px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;transition:.18s;font-weight:500}
+.chip:hover{color:var(--text);border-color:var(--line2);transform:translateY(-1px)}
+.chip.active{color:#171204;background:linear-gradient(135deg,var(--gold),var(--gold-deep));border-color:transparent;font-weight:700;box-shadow:0 3px 14px rgba(245,163,0,.3)}
+.chip .n{opacity:.65;font-size:.7rem;margin-left:5px}
+.search-wrap{position:relative}
+.search-wrap svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--faint);pointer-events:none}
+#searchInput{width:220px;padding:9px 12px 9px 34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:.85rem;outline:none;transition:.2s;font-family:inherit}
+#searchInput:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,194,51,.15);width:250px}
+#searchInput::placeholder{color:var(--faint)}
+#sortSelect{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.82rem;outline:none;cursor:pointer;font-family:inherit}
+#sortSelect option{background:#141922;color:var(--text)}
+.subbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 20px;flex-wrap:wrap}
+#resultCount{font-size:.78rem;color:var(--faint)}
+#dataNote{font-size:.72rem;padding:5px 12px;border-radius:20px;border:1px dashed rgba(63,216,246,.4);color:var(--cyan);background:rgba(63,216,246,.06)}
+#dataNote.live{border-color:rgba(110,231,160,.4);color:var(--green);background:rgba(110,231,160,.06)}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;padding-bottom:70px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;backdrop-filter:blur(10px);cursor:pointer;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,194,51,.5);box-shadow:0 16px 44px rgba(0,0,0,.5)}
+.card .cover{aspect-ratio:16/9;overflow:hidden;position:relative;background:#10141c}
+.card .cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.card:hover .cover img{transform:scale(1.05)}
+.card .cover .sample{position:absolute;top:10px;right:10px;font-size:.6rem;letter-spacing:1.5px;font-weight:700;padding:3px 9px;border-radius:20px;background:rgba(7,9,13,.72);color:var(--cyan);border:1px solid rgba(63,216,246,.5);backdrop-filter:blur(6px)}
+.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cat{font-size:.68rem;text-transform:uppercase;letter-spacing:1.4px;font-weight:700}
+.card h3{font-size:1.14rem;line-height:1.32;letter-spacing:-.2px}
+.card .exc{color:var(--muted);font-size:.88rem;flex:1}
+.card .meta{font-size:.76rem;color:var(--faint);display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.empty{color:var(--muted);text-align:center;padding:70px 20px;grid-column:1/-1;border:1px dashed var(--line);border-radius:var(--r)}
+.empty b{color:var(--text)}
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.3,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* article view */
+#articleView{display:none;padding:44px 0 80px;max-width:780px;margin:0 auto}
+.back-link{cursor:pointer;color:var(--muted);font-size:.88rem;display:inline-flex;align-items:center;gap:7px;margin-bottom:22px;background:none;border:none;transition:.2s}
+.back-link:hover{color:var(--gold);transform:translateX(-3px)}
+#avSample{display:none;font-size:.74rem;color:var(--cyan);border:1px dashed rgba(63,216,246,.45);background:rgba(63,216,246,.06);padding:8px 14px;border-radius:10px;margin-bottom:18px}
+.av-cover{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);margin-bottom:26px;aspect-ratio:16/9;background:#10141c}
+.av-cover img{width:100%;height:100%;object-fit:cover;display:block}
+#avTitle{font-size:clamp(1.7rem,4vw,2.5rem);margin:10px 0 12px;line-height:1.15;letter-spacing:-.4px}
+#avMeta{color:var(--faint);font-size:.84rem;margin-bottom:26px;padding-bottom:20px;border-bottom:1px solid var(--line);display:flex;gap:14px;flex-wrap:wrap}
+#avMeta .who{color:var(--muted);font-weight:600}
+#avBody{white-space:pre-wrap;font-size:1.03rem;color:#d7dbe3;line-height:1.75}
+.share-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:38px;padding-top:24px;border-top:1px solid var(--line)}
+.share-bar .lbl{font-size:.84rem;color:var(--muted);margin-right:4px;font-weight:600}
+.share-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:10px;font-size:.84rem;font-weight:600;cursor:pointer;border:1px solid var(--line2);background:var(--surface);color:var(--text);transition:.2s;text-decoration:none}
+.share-btn:hover{transform:translateY(-2px)}
+.share-btn.wa:hover{border-color:#25d366;color:#25d366;box-shadow:0 4px 16px rgba(37,211,102,.2)}
+.share-btn.x:hover{border-color:#e7e9ea;color:#e7e9ea}
+.share-btn.li:hover{border-color:#0a66c2;color:#4a9eda;box-shadow:0 4px 16px rgba(10,102,194,.25)}
+.share-btn.fb:hover{border-color:#1877f2;color:#5b9bf5}
+.share-btn.cp:hover{border-color:var(--gold);color:var(--gold)}
+
+/* admin */
+#adminPanel{display:none;padding:44px 0 80px}
+.admin-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.admin-head h2{font-size:1.6rem}
+.admin-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+@media(max-width:880px){.admin-grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px;backdrop-filter:blur(10px);scroll-margin-top:84px}
+.panel h3{margin-bottom:16px;font-size:1.08rem;display:flex;align-items:center;gap:9px}
+.panel h3 .pip{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+#editingNote{display:none;font-size:.76rem;color:var(--warn);border:1px dashed rgba(251,191,36,.5);background:rgba(251,191,36,.07);padding:8px 12px;border-radius:10px;margin-bottom:14px}
+.field{margin-bottom:15px}
+.field label{display:block;font-size:.78rem;color:#d6dae2;margin-bottom:6px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border-radius:11px;color:#fff;font-size:.92rem;background:rgba(255,255,255,.08);border:1px solid var(--line2);outline:none;transition:.2s;font-family:inherit}
+.field input::placeholder,.field textarea::placeholder{color:#98a0ad}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);background:rgba(255,255,255,.12);box-shadow:0 0 0 3px rgba(255,194,51,.16)}
+.field select option{background:#141922;color:#fff}
+.field textarea{min-height:190px;resize:vertical}
+.field .hint{font-size:.7rem;color:var(--faint);margin-top:5px}
+
+/* dropzone */
+.dz{border:1.5px dashed var(--line2);border-radius:13px;background:rgba(255,255,255,.04);transition:.2s;cursor:pointer;position:relative;overflow:hidden}
+.dz:hover,.dz:focus-visible{border-color:var(--cyan);background:rgba(63,216,246,.05)}
+.dz.drag{border-color:var(--cyan);background:rgba(63,216,246,.1);box-shadow:0 0 0 4px rgba(63,216,246,.15);transform:scale(1.01)}
+.dz.has{border-style:solid;cursor:default}
+.dz-prompt{padding:26px 18px;text-align:center}
+.dz-prompt .ic{width:38px;height:38px;margin:0 auto 10px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,194,51,.18),rgba(63,216,246,.18));border:1px solid var(--line2)}
+.dz-prompt .ic svg{width:19px;height:19px;stroke:var(--gold)}
+.dz-prompt b{display:block;font-size:.9rem;margin-bottom:3px}
+.dz-prompt small{color:var(--faint);font-size:.74rem;display:block}
+.dz-preview{display:none;position:relative}
+.dz-preview img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.dz-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;background:rgba(7,9,13,.6);font-size:.76rem;color:var(--muted)}
+.dz-bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.dz-bar .acts{display:flex;gap:6px}
+.dz.has .dz-prompt{display:none}
+.dz.has .dz-preview{display:block}
+#imgStats{font-size:.7rem;color:var(--green);margin-top:6px;display:none}
+.form-row{display:flex;gap:10px;margin-top:6px}
+.form-row .btn-accent{flex:1;padding:13px;font-size:.95rem}
+#cancelEditBtn{display:none}
+
+/* manage */
+.mgr-top{display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.cnt{font-size:.7rem;padding:4px 11px;border-radius:20px;font-weight:700;letter-spacing:.5px}
+.cnt.live{color:var(--green);border:1px solid rgba(110,231,160,.4);background:rgba(110,231,160,.07)}
+.cnt.trash{color:var(--warn);border:1px solid rgba(251,191,36,.4);background:rgba(251,191,36,.07)}
+#mgrSearch{flex:1;min-width:150px;padding:8px 12px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);font-size:.82rem;outline:none;font-family:inherit}
+#mgrSearch:focus{border-color:var(--gold)}
+.admin-list-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.87rem}
+.admin-list-item:last-child{border-bottom:none}
+.admin-list-item img{width:56px;height:38px;object-fit:cover;border-radius:7px;border:1px solid var(--line);flex:none}
+.admin-list-item .t{flex:1;min-width:0}
+.admin-list-item .t .ttl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.admin-list-item .t .sub{font-size:.7rem;color:var(--faint)}
+.admin-list-item .acts{display:flex;gap:6px;flex:none}
+.trashed{opacity:.6}
+.trash-tag{font-size:.62rem;color:var(--warn);border:1px solid rgba(251,191,36,.45);padding:1px 7px;border-radius:20px;margin-left:7px;vertical-align:1px}
+.mgr-note{font-size:.72rem;color:var(--faint);margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.mgr-note b{color:var(--cyan)}
+
+/* gray glass modals */
+.overlay{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(5,7,10,.58);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);padding:20px}
+.overlay.open{display:flex;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.glass{width:100%;max-width:420px;border-radius:20px;padding:34px 30px;position:relative;background:linear-gradient(145deg,rgba(125,132,145,.24),rgba(58,64,74,.3));backdrop-filter:blur(22px) saturate(140%);-webkit-backdrop-filter:blur(22px) saturate(140%);border:1px solid rgba(255,255,255,.24);box-shadow:0 24px 70px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.28);animation:pop .32s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:scale(.92) translateY(14px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.glass::before{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;background:linear-gradient(120deg,rgba(255,255,255,.15) 0%,transparent 42%)}
+.glass h2{font-size:1.4rem;margin-bottom:4px}
+.glass .sub{color:#c6ccd7;font-size:.86rem;margin-bottom:22px}
+.close-x{position:absolute;top:14px;right:16px;background:none;border:none;color:#cfd4dc;font-size:1.25rem;cursor:pointer;line-height:1;padding:4px}
+.close-x:hover{color:#fff}
+.glass .btn-accent{width:100%;padding:13px;font-size:.95rem;margin-top:6px}
+.switch-line{text-align:center;font-size:.85rem;color:#c6ccd7;margin-top:18px}
+.switch-line a{color:var(--gold);cursor:pointer;font-weight:600}
+.form-msg{display:none;font-size:.82rem;padding:10px 12px;border-radius:10px;margin-bottom:14px}
+.form-msg.err{display:block;background:rgba(255,93,93,.13);border:1px solid rgba(255,93,93,.4);color:#ff9b9b}
+.form-msg.ok{display:block;background:rgba(110,231,160,.11);border:1px solid rgba(110,231,160,.4);color:#8ff0b4}
+.role-note{font-size:.73rem;color:#b8bec9;margin-top:14px;text-align:center;line-height:1.5}
+.pw-strength{height:5px;border-radius:3px;margin-top:7px;background:rgba(255,255,255,.12);overflow:hidden}
+.pw-strength i{display:block;height:100%;width:0;transition:.3s}
+.pw-hint{font-size:.71rem;color:#aab0bb;margin-top:5px}
+
+/* footer / toast */
+footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--faint);font-size:.84rem;background:rgba(255,255,255,.02)}
+footer .fbrand{font-family:'Space Grotesk';font-weight:700;color:var(--text);font-size:1rem;margin-bottom:6px}
+footer .stripes{display:flex;width:64px;margin:12px auto 0;border-radius:3px;overflow:hidden}
+footer .stripes i{height:5px;flex:1}
+footer .stripes i:nth-child(1){background:#111}
+footer .stripes i:nth-child(2){background:var(--gold)}
+footer .stripes i:nth-child(3){background:var(--red-deep)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(90px);z-index:300;display:flex;align-items:center;gap:14px;background:rgba(22,27,36,.92);backdrop-filter:blur(12px);border:1px solid var(--line2);color:var(--text);padding:12px 20px;border-radius:12px;font-size:.87rem;transition:.35s;opacity:0;box-shadow:0 12px 40px rgba(0,0,0,.5);max-width:92vw}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+#toastAction{display:none;background:none;border:none;color:var(--gold);font-weight:700;cursor:pointer;font-size:.85rem;padding:2px 4px;white-space:nowrap}
+#toastAction:hover{text-decoration:underline}
+
+@media(max-width:680px){
+  .hide-mobile{display:none}
+  #navClock{display:none}
+  .hero{padding:52px 0 0}
+  #searchInput,#searchInput:focus{width:100%}
+  .search-wrap{flex:1;min-width:180px}
+  .toolbar{gap:10px}
+  #userEmail{max-width:110px}
+  .admin-list-item .acts{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+
+<nav>
+  <div class="container nav-inner">
+    <button class="brand" onclick="showHome()" aria-label="Kampala Cyber Journal home">
+      <span class="flag"><i></i><i></i><i></i></span>
+      Kampala <em>Cyber</em> Journal
+    </button>
+    <div class="nav-links">
+      <span id="navClock" class="hide-mobile">KAMPALA --:--</span>
+      <button class="nav-link active hide-mobile" id="homeLink" onclick="showHome()">Home</button>
+      <button class="nav-link" id="adminLink" style="display:none" onclick="showAdmin()">Admin Panel</button>
+      <button class="btn btn-sm" id="loginBtn" onclick="openModal('login')">Log in</button>
+      <button class="btn btn-sm btn-accent" id="signupBtn" onclick="openModal('signup')">Sign up</button>
+      <div id="userChip">
+        <span class="badge" id="roleBadge" style="display:none">Admin</span>
+        <span id="userEmail"></span>
+        <button class="btn btn-sm" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+  <div id="progressBar"></div>
+</nav>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="tickerTrack"></div></div>
+
+<main id="homeView">
+  <section class="hero container">
+    <div class="kicker rise" style="animation-delay:.05s">Independent · Kampala · Est. 2026</div>
+    <h1 class="rise" style="animation-delay:.15s">Covering Uganda's<br><span class="grad">Digital Future</span></h1>
+    <p class="rise" style="animation-delay:.28s">Cybersecurity news, digital rights, tech policy and practical guides — reported from the hills of Kampala, written for everyone navigating Uganda's online life.</p>
+    <div class="hero-meta rise" style="animation-delay:.4s">
+      <span><b id="statArticles">0</b> stories</span><span class="dotsep">◆</span>
+      <span><b>5</b> desks</span><span class="dotsep">◆</span>
+      <span>Kampala · <b id="heroClock">--:--</b> EAT</span>
+    </div>
+    <svg class="skyline rise" style="animation-delay:.5s" viewBox="0 0 1440 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#131a26"/><stop offset="1" stop-color="#0b0e14"/></linearGradient>
+        <linearGradient id="hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2333"/><stop offset="1" stop-color="#0d1119"/></linearGradient>
+        <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc233"/><stop offset="1" stop-color="#e5484d"/></linearGradient>
+      </defs>
+      <circle cx="1120" cy="118" r="46" fill="url(#sun)" opacity=".8"/>
+      <path d="M0 150 Q160 92 340 132 T700 118 T1060 138 T1440 108 V190 H0 Z" fill="url(#hillB)"/>
+      <g fill="#0e131d">
+        <rect x="150" y="96" width="34" height="70"/><rect x="192" y="112" width="26" height="54"/>
+        <rect x="560" y="84" width="40" height="82"/><rect x="608" y="104" width="28" height="62"/>
+        <rect x="900" y="98" width="36" height="68"/><rect x="1250" y="92" width="38" height="74"/>
+      </g>
+      <g fill="#ffc233" opacity=".85">
+        <rect x="158" y="104" width="5" height="6"/><rect x="170" y="118" width="5" height="6"/><rect x="158" y="132" width="5" height="6"/>
+        <rect x="568" y="94" width="5" height="6"/><rect x="582" y="108" width="5" height="6"/><rect x="568" y="124" width="5" height="6"/><rect x="582" y="140" width="5" height="6"/>
+        <rect x="908" y="108" width="5" height="6"/><rect x="922" y="122" width="5" height="6"/>
+        <rect x="1258" y="102" width="5" height="6"/><rect x="1272" y="118" width="5" height="6"/><rect x="1258" y="136" width="5" height="6"/>
+      </g>
+      <g stroke="#3fd8f6" stroke-width="2.5"><line x1="720" y1="42" x2="720" y2="150"/><line x1="708" y1="70" x2="732" y2="70"/><line x1="712" y1="92" x2="728" y2="92"/></g>
+      <circle class="beacon" cx="720" cy="38" r="5" fill="#3fd8f6"/>
+      <path d="M0 162 Q220 120 430 150 T860 146 T1290 156 T1440 140 V190 H0 Z" fill="url(#hillA)"/>
+    </svg>
+  </section>
+
+  <section class="container">
+    <div class="toolbar">
+      <div class="chips" id="chipRow" role="tablist" aria-label="Filter by desk"></div>
+      <div class="search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+        <input id="searchInput" type="search" placeholder="Search stories…" aria-label="Search stories">
+      </div>
+      <select id="sortSelect" aria-label="Sort stories">
+        <option value="new">Newest first</option>
+        <option value="old">Oldest first</option>
+      </select>
+    </div>
+    <div class="subbar">
+      <span id="resultCount"></span>
+      <span id="dataNote" style="display:none"></span>
+    </div>
+    <div class="grid" id="articlesGrid"><div class="empty">Loading the newsroom…</div></div>
+  </section>
+</main>
+
+<section id="articleView" class="container">
+  <button class="back-link" onclick="showHome()">← Back to all stories</button>
+  <div id="avSample">◆ Sample story from the demo edition — it disappears once your newsroom publishes its first article.</div>
+  <div class="av-cover"><img id="avCover" alt=""></div>
+  <div class="cat" id="avCat"></div>
+  <h1 id="avTitle"></h1>
+  <div id="avMeta"></div>
+  <div id="avBody"></div>
+  <div class="share-bar">
+    <span class="lbl">Share this story:</span>
+    <a class="share-btn wa" id="shareWa" target="_blank" rel="noopener">&#128172; WhatsApp</a>
+    <a class="share-btn x" id="shareX" target="_blank" rel="noopener">&#120143; Twitter</a>
+    <a class="share-btn li" id="shareLi" target="_blank" rel="noopener">in LinkedIn</a>
+    <a class="share-btn fb" id="shareFb" target="_blank" rel="noopener">f Facebook</a>
+    <button class="share-btn cp" onclick="copyArticleLink()">&#128279; Copy link</button>
+  </div>
+</section>
+
+<section id="adminPanel" class="container">
+  <div class="admin-head">
+    <h2>Newsroom Admin</h2>
+    <span class="badge">Admin only</span>
+  </div>
+  <div class="admin-grid">
+    <div class="panel">
+      <h3><span class="pip"></span><span id="formHeading">Publish a new story</span></h3>
+      <div id="editingNote">Editing an existing story — changes go live when you save.</div>
+      <div class="form-msg" id="pubMsg"></div>
+      <div class="field"><label for="pTitle">Title</label><input id="pTitle" maxlength="140" placeholder="e.g. How to Secure Your Mobile Money Account"></div>
+      <div class="field"><label for="pCat">Desk</label>
+        <select id="pCat">
+          <option>Cybersecurity News</option><option>Digital Rights Uganda</option>
+          <option>Tech Policy &amp; Law</option><option>Tutorials &amp; Guides</option><option>Opinion</option>
+        </select></div>
+      <div class="field"><label for="pExcerpt">Excerpt</label><input id="pExcerpt" maxlength="280" placeholder="One or two sentences shown on the homepage card">
+        <div class="hint">Shown on cards and in link previews.</div></div>
+
+      <div class="field">
+        <label>Cover photo</label>
+        <div class="dz" id="dropZone" tabindex="0" role="button" aria-label="Add a cover photo — click or drag an image here">
+          <div class="dz-prompt">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5-4 3 2 4-3 6 4"/></svg></div>
+            <b>Drop a photo here, or click to browse</b>
+            <small>JPG · PNG · WebP — resized &amp; compressed automatically for fast loading on mobile data</small>
+          </div>
+          <div class="dz-preview">
+            <img id="previewImg" alt="Cover preview">
+            <div class="dz-bar">
+              <span class="nm" id="dzName">cover.jpg</span>
+              <span class="acts">
+                <button class="btn btn-sm" id="replaceImgBtn" type="button">Replace</button>
+                <button class="btn btn-sm btn-danger" id="removeImgBtn" type="button">Remove</button>
+              </span>
+            </div>
+          </div>
+        </div>
+        <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/gif" style="display:none">
+        <div id="imgStats"></div>
+        <div class="hint">Optional — without a photo, the story gets a designed desk cover.</div>
+      </div>
+
+      <div class="field"><label for="pBody">Story body</label><textarea id="pBody" maxlength="50000" placeholder="Write your story here. Blank lines separate paragraphs."></textarea></div>
+      <div class="form-row">
+        <button class="btn btn-accent" id="publishBtn" onclick="publishArticle()">Publish story</button>
+        <button class="btn" id="cancelEditBtn" onclick="cancelEdit()">Cancel</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3><span class="pip" style="background:var(--cyan);box-shadow:0 0 10px var(--cyan)"></span>Manage stories</h3>
+      <div class="mgr-top">
+        <span class="cnt live" id="cntLive">0 live</span>
+        <span class="cnt trash" id="cntTrash">0 trashed</span>
+        <input id="mgrSearch" type="search" placeholder="Filter by title…" aria-label="Filter managed stories">
+      </div>
+      <div class="form-msg" id="mgrMsg"></div>
+      <div id="adminList"><p style="color:var(--muted);font-size:.87rem">Loading…</p></div>
+      <div class="mgr-note">Photos are stored in your Supabase bucket <b>article-images</b>. Trashed stories keep their photos and can be restored any time.</div>
+    </div>
+  </div>
+</section>
+
+<div class="overlay" id="loginOverlay">
+  <div class="glass" role="dialog" aria-modal="true" aria-label="Log in">
+    <button class="close-x" onclick="closeModals()" aria-label="Close">&#10005;</button>
+    <h2>Welcome back</h2>
+    <p class="sub">Log in to Kampala Cyber Journal</p>
+    <div class="form-msg" id="loginMsg"></div>
+    <div class="field"><label for="liEmail">Email</label><input type="email" id="liEmail" autocomplete="email" placeholder="you@example.com"></div>
+    <div class="field"><label for="liPass">Password</label><input type="password" id="liPass" autocomplete="current-password" placeholder="••••••••"></div>
+    <button class="btn btn-accent" id="loginSubmit" onclick="doLogin()">Log in</button>
+    <p class="switch-line">No account yet? <a onclick="openModal('signup')">Sign up free</a></p>
+    <p class="role-note">Admins and readers use the same form — your role is detected automatically after login.</p>
+  </div>
+</div>
+
+<div class="overlay" id="signupOverlay">
+  <div class="glass" role="dialog" aria-modal="true" aria-label="Sign up">
+    <button class="close-x" onclick="closeModals()" aria-label="Close">&#10005;</button>
+    <h2>Create your account</h2>
+    <p class="sub">Join the Kampala Cyber Journal community</p>
+    <div class="form-msg" id="signupMsg"></div>
+    <div class="field"><label for="suName">Display name</label><input id="suName" maxlength="40" autocomplete="nickname" placeholder="e.g. Amina K."></div>
+    <div class="field"><label for="suEmail">Email</label><input type="email" id="suEmail" autocomplete="email" placeholder="you@example.com"></div>
+    <div class="field"><label for="suPass">Password (min 8 characters)</label><input type="password" id="suPass" autocomplete="new-password" placeholder="••••••••" oninput="scorePassword(this.value)">
+      <div class="pw-strength"><i id="pwBar"></i></div>
+      <div class="pw-hint" id="pwHint">Use 8+ characters with letters and numbers.</div>
+    </div>
+    <button class="btn btn-accent" id="signupSubmit" onclick="doSignup()">Sign up</button>
+    <p class="switch-line">Already registered? <a onclick="openModal('login')">Log in</a></p>
+    <p class="role-note">New accounts are readers by default. Admin access is granted privately by the site owner.</p>
+  </div>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="fbrand">Kampala Cyber Journal</div>
+    Independent tech journalism from the hills of Kampala · Uganda
+    <div class="stripes"><i></i><i></i><i></i></div>
+    <div style="margin-top:10px">&copy; <span id="yr"></span> KCJ · Reader-supported, ad-free</div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button id="toastAction"></button></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ================= Supabase ================= */
+const SUPABASE_URL  = "https://vtlemkwwspojrzlxyetu.supabase.co";
+const SUPABASE_ANON = "sb_publishable_mSmHr0_jepouMVj64iqvnQ_OyP6_5_z";
+const BUCKET = "article-images";
+let sb = null;
+try{ if(window.supabase) sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON); }catch(e){ sb = null; }
+
+let currentUser=null, isAdmin=false, dbArticles=[], dbOk=false, booted=false;
+let filters={q:"",cat:"All",sort:"new"};
+let editingId=null, imgState={mode:"none",url:null,blob:null,name:"",size:0,oldUrl:null};
+let openId=null, toastTimer=null, revealObs=null;
+
+const $=id=>document.getElementById(id);
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ================= helpers ================= */
+const UUID_RE=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const EMAIL_RE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function validId(id){return typeof id==="string"&&UUID_RE.test(id);}
+function sanitize(s,max){return String(s||"").replace(/\s+/g," ").trim().slice(0,max);}
+function esc(s){const d=document.createElement("div");d.textContent=(s==null?"":String(s));return d.innerHTML.replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
+function fmtDate(iso){return new Date(iso).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});}
+function readTime(body){return Math.max(1,Math.round(String(body||"").split(/\s+/).length/200))+" min read";}
+function uid(){if(crypto.randomUUID)return crypto.randomUUID();return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==="x"?r:(r&3|8)).toString(16);});}
+function setParam(id){try{history.replaceState(null,"","?article="+encodeURIComponent(id));}catch(e){}}
+function clearParam(){try{history.replaceState(null,"",location.pathname);}catch(e){}}
+function msg(id,text,type){const el=$(id);el.textContent=text;el.className="form-msg "+type;}
+function clearMsg(id){const el=$(id);el.textContent="";el.className="form-msg";}
+function toast(m,actionLabel,actionFn){
+  const t=$("toast");$("toastMsg").textContent=m;
+  const a=$("toastAction");
+  if(actionLabel&&actionFn){a.style.display="inline";a.textContent=actionLabel;a.onclick=()=>{hideToast();actionFn();};}
+  else{a.style.display="none";a.onclick=null;}
+  t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,actionLabel?6000:3400);
+}
+function hideToast(){$("toast").classList.remove("show");}
+function hashStr(s){let h=0;for(let i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))|0;}return Math.abs(h);}
+
+/* ================= generated desk covers ================= */
+const DESKS={
+  "Cybersecurity News":{c1:"#0c2b3a",c2:"#0e4a5e",ac:"#3fd8f6",code:"SEC",glyph:"shield"},
+  "Digital Rights Uganda":{c1:"#3a0f14",c2:"#5e1a1a",ac:"#ff5d5d",code:"RGT",glyph:"eye"},
+  "Tech Policy & Law":{c1:"#3a2708",c2:"#5e4310",ac:"#ffc233",code:"LAW",glyph:"scale"},
+  "Tutorials & Guides":{c1:"#0d3321",c2:"#155238",ac:"#6ee7a0",code:"GDE",glyph:"term"},
+  "Opinion":{c1:"#2a1440",c2:"#43205e",ac:"#c99aff",code:"OPN",glyph:"quote"}
+};
+function deskColor(cat){return (DESKS[cat]||DESKS["Opinion"]).ac;}
+function svgCover(cat,seedStr){
+  const d=DESKS[cat]||DESKS["Opinion"];const h=hashStr(seedStr||cat);
+  const gx=520+(h%90),gy=90+(h%50),hillShift=(h%40)-20;
+  const glyphs={
+    shield:"<path d='M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z'/>",
+    eye:"<path d='M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z'/><circle cx='12' cy='12' r='3'/>",
+    scale:"<path d='M12 3v18M5 7h14M7 7l-3 6a3 3 0 006 0zM17 7l-3 6a3 3 0 006 0z'/>",
+    term:"<rect x='2.5' y='4' width='19' height='16' rx='2'/><path d='M7 9l3 3-3 3M13 15h5'/>",
+    quote:"<path d='M9 7c-3 1-4.5 3-4.5 6.5V17H10v-6H7.2C7.4 9.4 8.2 8.3 10 7.6zM19 7c-3 1-4.5 3-4.5 6.5V17H20v-6h-2.8c.2-1.6 1-2.7 2.8-3.4z'/>"
+  };
+  let grid="";for(let x=40;x<800;x+=60){grid+="<line x1='"+x+"' y1='0' x2='"+x+"' y2='450' stroke='"+d.ac+"' stroke-opacity='0.06'/>";}
+  for(let y=40;y<450;y+=60){grid+="<line x1='0' y1='"+y+"' x2='800' y2='"+y+"' stroke='"+d.ac+"' stroke-opacity='0.06'/>";}
+  const svg="<svg xmlns='http://www.w3.org/2000/svg' width='800' height='450' viewBox='0 0 800 450'>"
+    +"<defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='"+d.c1+"'/><stop offset='1' stop-color='"+d.c2+"'/></linearGradient>"
+    +"<radialGradient id='g' cx='"+(gx/800)+"' cy='"+(gy/450)+"' r='0.7'><stop offset='0' stop-color='"+d.ac+"' stop-opacity='0.35'/><stop offset='1' stop-color='"+d.ac+"' stop-opacity='0'/></radialGradient></defs>"
+    +"<rect width='800' height='450' fill='url(#b)'/><rect width='800' height='450' fill='url(#g)'/>"+grid
+    +"<path d='M0 "+(340+hillShift)+" Q140 "+(290+hillShift)+" 300 "+(330+hillShift)+" T620 "+(322+hillShift)+" T800 "+(336+hillShift)+" V450 H0 Z' fill='#07090d' fill-opacity='0.55'/>"
+    +"<path d='M0 "+(382+hillShift/2)+" Q200 "+(340+hillShift/2)+" 420 "+(374+hillShift/2)+" T800 "+(366+hillShift/2)+" V450 H0 Z' fill='#07090d' fill-opacity='0.8'/>"
+    +"<g transform='translate("+gx+" "+gy+") scale(8.5)' fill='none' stroke='"+d.ac+"' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' opacity='0.9'>"+glyphs[d.glyph]+"</g>"
+    +"<text x='36' y='52' font-family='Arial,sans-serif' font-size='17' letter-spacing='5' fill='#eef1f6' fill-opacity='0.85'>KAMPALA CYBER JOURNAL</text>"
+    +"<text x='36' y='78' font-family='Arial,sans-serif' font-size='13' letter-spacing='4' fill='"+d.ac+"'>"+d.code+" DESK</text>"
+    +"<rect x='36' y='94' width='54' height='3' fill='"+d.ac+"'/>"
+    +"<circle cx='740' cy='46' r='5' fill='"+d.ac+"'><animate attributeName='opacity' values='1;0.2;1' dur='2.4s' repeatCount='indefinite'/></circle>"
+    +"</svg>";
+  return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg).replace(/'/g,"%27");
+}
+function coverFor(a){return a.image_url||svgCover(a.category,a.id);}
+
+/* ================= sample edition ================= */
+const SEEDS=[
+ {id:"a1b2c3d4-0001-4a01-9a01-000000000001",seed:true,category:"Cybersecurity News",author_name:"Amina Nakato",created_at:"2026-12-08T08:30:00Z",image_url:null,
+  title:"Mobile Money Fraud Is Evolving — Here's How Kampala Agents Are Fighting Back",
+  excerpt:"SIM-swap crews and fake reversal SMS messages are draining wallets across the city. Agent networks in Kisenyi and Nakawa are building their own early-warning system.",
+  body:"The message looks exactly like the real thing: same sender name, same formatting, same balance. That is the point. Across Kampala, mobile money users are receiving counterfeit confirmation SMS messages moments before a caller claims the payment was sent “by mistake” and asks for a refund.\n\nAgents describe a pattern that has hardened over the past year. A fraudster studies an agent's float cycle, places a genuine small deposit to learn the SMS format, then returns with a spoofed message for a much larger amount. The pressure is social, not technical — the caller is polite, urgent, and armed with just enough real detail.\n\nWhat is changing is the response. Agent clusters in Kisenyi, Nakawa and Ndeeba now run shared WhatsApp alert lines where suspicious numbers are posted within minutes, flagged with the till they targeted. Several clusters keep a paper ledger of repeat callers — an analogue firewall for a digital crime.\n\nSecurity researchers who train the groups say the fundamentals still matter most: verify balances inside the official menu, never on the strength of an SMS; treat every reversal request as unverified until the operator confirms it; and report the number, not just the incident.\n\nThe deeper fix, agents argue, is speed. When a fraudulent withdrawal is reported within the first hour, recovery rates are dramatically higher. Kampala's agent networks have effectively built the early-warning layer the system was missing — one broadcast message at a time."},
+ {id:"a1b2c3d4-0002-4a02-9a02-000000000002",seed:true,category:"Tech Policy & Law",author_name:"Daniel Okello",created_at:"2026-12-02T10:00:00Z",image_url:null,
+  title:"Five Years On: What Uganda's Data Protection Act Actually Changed",
+  excerpt:"The 2019 law gave Ugandans rights over their personal data on paper. Enforcement, registration deadlines and a quietly growing caseload tell a more complicated story.",
+  body:"When the Data Protection and Privacy Act came into force in 2019, it did something genuinely new: it told every organisation holding Ugandans' personal data — from hospitals to betting apps — that the data belonged, in a meaningful sense, to the person.\n\nThe architecture is familiar to anyone who has read GDPR: lawful basis for collection, purpose limitation, rights of access and correction, and a regulator with teeth. The Personal Data Protection Office sits under NITA-U, and registration of data collectors and processors became a legal obligation, not a courtesy.\n\nThe gap, as ever, is between statute and street. Many small collectors — schools with biometric attendance, clinics with patient spreadsheets, sacco apps with national ID scans — remain unregistered. Compliance costs money and expertise, and enforcement capacity has grown more slowly than the data economy it is meant to supervise.\n\nBut the caseload is real and rising. Complaints about unauthorised disclosure of borrower data by lending apps, about images shared without consent, and about employers demanding medical records have all reached the office. Each ruling quietly defines what the Act means in practice.\n\nFor journalists, the Act is also a shield: its exemptions for journalistic processing are what allow reporting on powerful people to coexist with privacy rights. Understanding those boundaries is not optional for a modern newsroom — it is part of the craft."},
+ {id:"a1b2c3d4-0003-4a03-9a03-000000000003",seed:true,category:"Digital Rights Uganda",author_name:"Grace Namutebi",created_at:"2026-11-24T09:15:00Z",image_url:null,
+  title:"Your Phone Number Is Your Identity: The Security Cost of SIM Registration",
+  excerpt:"Uganda's registration drive tied every SIM to a national ID. Convenient for the state, transformative for banks — and a single point of failure for you.",
+  body:"Ask a Ugandan what their most important number is and they will not say their national ID number. They will say their phone number. It receives the bank OTP, the mobile money confirmation, the school fees receipt, the WhatsApp verification code. The SIM is the skeleton key.\n\nRegistration made that key official. Every SIM is now bound to a national ID, with re-verification drives sweeping unregistered lines off the network. The security argument is serious: anonymous lines enabled kidnapping-for-ransom calls, fraud and worse, and attribution genuinely helps investigators.\n\nThe cost is concentration. When identity, telecom and finance fuse, a single social-engineering attack — a convincing call to a service centre, a forged ID presented at a swap desk — can move the skeleton key to a stranger's hands. The SIM-swap does not hack your phone. It persuades the network that the stranger is you.\n\nDigital rights advocates push for three safeguards: strict, audited procedures for SIM replacement; mandatory notification to the old SIM before a swap completes; and real liability for operators when their verification fails.\n\nUntil those exist, the practical advice is unglamorous: move critical accounts off SMS codes where authenticator apps are offered, set every PIN you are offered, and treat an unexpected loss of network signal as a security event, not an inconvenience."},
+ {id:"a1b2c3d4-0004-4a04-9a04-000000000004",seed:true,category:"Tutorials & Guides",author_name:"Brian Ssemakula",created_at:"2026-11-18T14:00:00Z",image_url:null,
+  title:"A Practical Guide to Locking Down WhatsApp in 10 Minutes",
+  excerpt:"Two-step verification, disappearing messages, linked-device hygiene and the privacy settings most people never touch — a checklist built for Kampala's realities.",
+  body:"WhatsApp is where Ugandan life happens: family groups, church groups, business, and the occasional stranger with an offer too good to be true. Ten minutes of settings work removes most of the easy attacks.\n\nStep one: two-step verification. Settings, Account, Two-step verification, Enable. Choose a six-digit PIN you have never used elsewhere and add a recovery email you actually control. This single setting defeats the verification-code scam, where an attacker tricks you into forwarding the six-digit registration SMS.\n\nStep two: linked devices. Open Linked devices and log out everything you do not recognise. A forgotten session on a shared computer is a silent reader of every message you receive.\n\nStep three: privacy. Set Last seen and online to My contacts, profile photo to My contacts, and Groups to My contacts so strangers cannot add you to investment-scheme groups. Turn on fingerprint or face lock for the app itself — phones in Kampala change hands more than we admit.\n\nStep four: disappearing messages for sensitive chats, and remember that backups are the weak seam — chat backups are not end-to-end encrypted unless you enable encrypted backups explicitly.\n\nFinally, the human setting: no bank, no operator, no relative in genuine distress will ever need your PIN or a forwarded code. The ten minutes above matter, but that sentence matters more."},
+ {id:"a1b2c3d4-0005-4a05-9a05-000000000005",seed:true,category:"Opinion",author_name:"Sarah Achieng",created_at:"2026-11-10T07:45:00Z",image_url:null,
+  title:"Boda Apps Know Where You Sleep. Who's Watching the Watchers?",
+  excerpt:"Ride-hailing brought safety and price transparency to Kampala's streets. It also built the most detailed movement database in the country, with almost no public rules.",
+  body:"Every boda ride you book generates a record: your home at 7:40am, your office at 8:15, the clinic you visit on Thursdays, the friend whose address you never tell anyone. Multiply by hundreds of thousands of riders and you have something no census ever achieved — a live map of how Kampala actually lives.\n\nThe apps earned their place. Price negotiation fatigue, safety uncertainty and late-night haggling were real problems, and transparent fares with traceable riders solved them. This column is not an argument against the apps.\n\nIt is an argument about the database. Who can query your movement history, under what warrant, with what retention limit? When a company is acquired, does your location history count as an asset that transfers with the servers? The Data Protection Act gives principled answers — purpose limitation, storage limitation — but nobody has published what that means for a ride log.\n\nKampala deserves a boring, specific rulebook: location data retained for a defined period, access by authorities only with judicial authorisation, breach notification within days, and deletion that actually deletes.\n\nUntil then, a small act of hygiene: end rides a corner away from your actual gate when you can, and read the privacy screen you have been tapping past. The watchers are not going anywhere. The least we can demand is a watcher for the watchers."},
+ {id:"a1b2c3d4-0006-4a06-9a06-000000000006",seed:true,category:"Cybersecurity News",author_name:"Joel Mugisha",created_at:"2026-11-04T11:20:00Z",image_url:null,
+  title:"Inside Kampala's Student-Run Security Operations Room",
+  excerpt:"Between lectures, a rotating crew of computing students monitors honeypots, triages phishing reports for local businesses, and logs every attack aimed at their sensors.",
+  body:"The room does not look like a movie. It is a borrowed lab, six second-hand monitors, a whiteboard covered in IP addresses, and a rota taped to the door. But the traffic on those screens is real: thousands of automated probes a day, credential-stuffing runs against exposed services, and the occasional human attacker who stays long enough to be interesting.\n\nThe student crew runs honeypots — deliberately exposed decoy systems — on cloud credits donated by an alumnus. Every login attempt against a decoy is, by definition, unauthorised, which makes the data unusually clean. Their weekly summary of attack patterns goes to a mailing list of small Kampala businesses who cannot afford commercial threat intelligence.\n\nThe triage service is the heart of it. A bakery reports a suspicious invoice email; a SACCO forwards a login page that looks almost right; a school asks why its Facebook page posted a crypto advert. Students walk each report through headers, domains and redirects, then write the answer in plain language — no jargon, no shame.\n\nWhat the crew lacks in budget it makes up in discipline: every incident is logged, every honeypot is isolated from anything that matters, and every triage verdict is reviewed by a second student before it goes out.\n\nTheir ambition is modest and precise — graduate twenty analysts who have touched real attack traffic, and leave behind a documented playbook the next cohort can run. Kampala's security talent pipeline, it turns out, starts with a rota taped to a door."}
+];
+
+/* ================= source & filters ================= */
+function liveDb(){return dbArticles.filter(a=>!a.deleted_at);}
+function sourceList(){return (dbOk&&liveDb().length)?liveDb():SEEDS;}
+function usingSeeds(){return !(dbOk&&liveDb().length);}
+function filtered(){
+  let list=sourceList().slice();
+  if(filters.cat!=="All")list=list.filter(a=>a.category===filters.cat);
+  if(filters.q){const q=filters.q.toLowerCase();list=list.filter(a=>(a.title+" "+a.excerpt+" "+a.body+" "+(a.author_name||"")+" "+a.category).toLowerCase().includes(q));}
+  list.sort((a,b)=>filters.sort==="new"?new Date(b.created_at)-new Date(a.created_at):new Date(a.created_at)-new Date(b.created_at));
+  return list;
+}
+
+/* ================= rendering ================= */
+function renderChips(){
+  const src=sourceList();const counts={};src.forEach(a=>counts[a.category]=(counts[a.category]||0)+1);
+  const cats=["All"].concat(Object.keys(DESKS).filter(c=>counts[c]));
+  $("chipRow").innerHTML=cats.map(c=>{
+    const n=c==="All"?src.length:counts[c];
+    return "<button class='chip"+(filters.cat===c?" active":"")+"' role='tab' aria-selected='"+(filters.cat===c)+"' onclick=\"setCat('"+esc(c)+"')\">"+esc(c)+"<span class='n'>"+n+"</span></button>";
+  }).join("");
+}
+function setCat(c){filters.cat=c;renderChips();renderGrid();}
+function renderGrid(){
+  const list=filtered();const g=$("articlesGrid");
+  if(revealObs)revealObs.disconnect();
+  $("resultCount").textContent=list.length+(list.length===1?" story":" stories")+(filters.cat!=="All"?" · "+filters.cat:"")+(filters.q?" · matching “"+filters.q+"”":"");
+  if(!list.length){g.innerHTML="<div class='empty'><b>No stories match.</b><br>Try a different search or desk.<br><br><button class='btn btn-sm' onclick='clearFilters()'>Clear filters</button></div>";return;}
+  g.innerHTML=list.map((a,i)=>cardHTML(a,i)).join("");
+  g.querySelectorAll(".reveal").forEach(el=>{if(revealObs)revealObs.observe(el);else el.classList.add("in");});
+}
+function clearFilters(){filters.q="";filters.cat="All";$("searchInput").value="";renderChips();renderGrid();}
+function cardHTML(a,i){
+  if(!validId(a.id))return "";
+  const col=deskColor(a.category);
+  return "<article class='card reveal' style='--d:"+Math.min(i*0.06,0.4)+"s' onclick=\"openArticle('"+esc(a.id)+"')\">"
+    +"<div class='cover'><img loading='lazy' src='"+esc(coverFor(a))+"' alt='"+esc(a.title)+"'>"+(a.seed?"<span class='sample'>SAMPLE</span>":"")+"</div>"
+    +"<div class='body'><span class='cat' style='color:"+col+"'>"+esc(a.category)+"</span>"
+    +"<h3>"+esc(a.title)+"</h3><p class='exc'>"+esc(a.excerpt)+"</p>"
+    +"<div class='meta'><span>"+esc(a.author_name||"KCJ Editor")+"</span><span>"+fmtDate(a.created_at)+" · "+readTime(a.body)+"</span></div></div></article>";
+}
+function renderTicker(){
+  let titles=sourceList().slice(0,8);
+  while(titles.length<8)titles=titles.concat(titles);
+  const items=titles.map(a=>"<span><b>"+esc((DESKS[a.category]||{code:"KCJ"}).code)+"</b>"+esc(a.title)+"</span>").join("");
+  $("tickerTrack").innerHTML=items+items;
+}
+function renderNote(){
+  const n=$("dataNote");
+  if(!dbOk){n.style.display="inline";n.className="";n.textContent="Offline preview · showing the sample edition";}
+  else if(usingSeeds()){n.style.display="inline";n.className="";n.textContent="Sample edition · demo stories until your first publish";}
+  else{n.style.display="inline";n.className="live";n.textContent="Live · "+liveDb().length+" published "+(liveDb().length===1?"story":"stories");}
+  $("statArticles").textContent=sourceList().length;
+}
+function refreshHome(){renderChips();renderGrid();renderTicker();renderNote();}
+
+/* ================= views ================= */
+function showHome(){
+  clearParam();openId=null;$("progressBar").style.width="0";
+  $("homeView").style.display="block";$("articleView").style.display="none";$("adminPanel").style.display="none";
+  $("homeLink").classList.add("active");$("adminLink").classList.remove("active");
+  window.scrollTo(0,0);
+}
+function showAdmin(){
+  if(!isAdmin){toast("Admin access required");return;}
+  $("homeView").style.display="none";$("articleView").style.display="none";$("adminPanel").style.display="block";
+  $("homeLink").classList.remove("active");$("adminLink").classList.add("active");
+  $("progressBar").style.width="0";renderAdminList();window.scrollTo(0,0);
+}
+function findArticle(id){return dbArticles.find(a=>a.id===id)||SEEDS.find(a=>a.id===id);}
+function openArticle(id){
+  if(!validId(id))return;
+  const a=findArticle(id);
+  if(!a||a.deleted_at){toast("That story is no longer available");showHome();return;}
+  openId=id;
+  $("avCat").textContent=a.category;$("avCat").style.color=deskColor(a.category);
+  $("avTitle").textContent=a.title;
+  $("avMeta").innerHTML="<span class='who'>"+esc(a.author_name||"KCJ Editor")+"</span><span>"+fmtDate(a.created_at)+"</span><span>"+readTime(a.body)+"</span>";
+  $("avCover").src=coverFor(a);$("avCover").alt=a.title;
+  $("avBody").textContent=a.body;
+  $("avSample").style.display=a.seed?"block":"none";
+  setupShare(a);setParam(a.id);
+  $("homeView").style.display="none";$("adminPanel").style.display="none";$("articleView").style.display="block";
+  window.scrollTo(0,0);updateProgress();
+}
+function updateProgress(){
+  if($("articleView").style.display!=="block"){$("progressBar").style.width="0";return;}
+  const h=document.documentElement;const max=h.scrollHeight-window.innerHeight;
+  $("progressBar").style.width=(max>0?Math.min(100,(window.scrollY/max)*100):0)+"%";
+}
+window.addEventListener("scroll",updateProgress,{passive:true});
+
+/* ================= sharing ================= */
+function articleUrl(id){const base=location.href.split("?")[0].split("#")[0];return base+"?article="+encodeURIComponent(id);}
+function setupShare(a){
+  const url=articleUrl(a.id),text=a.title+" — Kampala Cyber Journal";
+  const u=encodeURIComponent(url),t=encodeURIComponent(text);
+  $("shareWa").href="https://wa.me/?text="+t+"%0A"+u;
+  $("shareX").href="https://twitter.com/intent/tweet?text="+t+"&url="+u;
+  $("shareLi").href="https://www.linkedin.com/sharing/share-offsite/?url="+u;
+  $("shareFb").href="https://www.facebook.com/sharer/sharer.php?u="+u;
+}
+function copyArticleLink(){
+  const url=openId?articleUrl(openId):location.href;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(()=>toast("Link copied — paste it anywhere")).catch(()=>fallbackCopy(url));}
+  else fallbackCopy(url);
+}
+function fallbackCopy(url){
+  const ta=document.createElement("textarea");ta.value=url;ta.setAttribute("readonly","");ta.style.position="absolute";ta.style.left="-9999px";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");toast("Link copied");}catch(e){prompt("Copy this link:",url);}
+  document.body.removeChild(ta);
+}
+
+/* ================= image pipeline ================= */
+const MAX_RAW=12*1024*1024, MAX_DIM=1600;
+function fmtBytes(b){return b>1048576?(b/1048576).toFixed(1)+" MB":Math.max(1,Math.round(b/1024))+" KB";}
+function pickFile(){$("fileInput").click();}
+function handleFiles(files){
+  const f=files&&files[0];if(!f)return;
+  if(!/^image\/(jpeg|png|webp|gif)$/.test(f.type)){msg("pubMsg","Please choose a JPG, PNG or WebP image.","err");return;}
+  if(f.size>MAX_RAW){msg("pubMsg","That image is over 12 MB — please pick a smaller one.","err");return;}
+  clearMsg("pubMsg");
+  const reader=new FileReader();
+  reader.onerror=()=>msg("pubMsg","Could not read that file. Try another image.","err");
+  reader.onload=()=>{
+    const img=new Image();
+    img.onerror=()=>msg("pubMsg","This image format could not be decoded — use JPG, PNG or WebP.","err");
+    img.onload=()=>{
+      const scale=Math.min(1,MAX_DIM/Math.max(img.width,img.height));
+      const w=Math.max(1,Math.round(img.width*scale)),h=Math.max(1,Math.round(img.height*scale));
+      const cv=document.createElement("canvas");cv.width=w;cv.height=h;
+      const ctx=cv.getContext("2d");ctx.fillStyle="#0b0e14";ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+      const done=blob=>{
+        if(!blob){msg("pubMsg","Image processing failed in this browser — try a different photo.","err");return;}
+        if(imgState.url&&imgState.url.startsWith("blob:"))URL.revokeObjectURL(imgState.url);
+        const preview=URL.createObjectURL(blob);
+        imgState={mode:"new",url:preview,blob:blob,name:f.name,size:blob.size,oldUrl:imgState.oldUrl};
+        $("previewImg").src=preview;$("dzName").textContent=f.name+" · "+w+"×"+h;
+        $("dropZone").classList.add("has");
+        const st=$("imgStats");st.style.display="block";
+        st.textContent="✓ Optimised: "+fmtBytes(f.size)+" → "+fmtBytes(blob.size)+" (saved "+Math.max(0,Math.round(100-blob.size/f.size*100))+"%)";
+      };
+      cv.toBlob(b=>{if(b&&b.type==="image/webp")done(b);else cv.toBlob(done,"image/jpeg",0.85);},"image/webp",0.82);
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(f);
+}
+function removeImage(){
+  if(imgState.url&&imgState.url.startsWith("blob:"))URL.revokeObjectURL(imgState.url);
+  imgState={mode:"none",url:null,blob:null,name:"",size:0,oldUrl:imgState.oldUrl};
+  $("dropZone").classList.remove("has");$("imgStats").style.display="none";$("fileInput").value="";
+}
+function showExistingImage(url){
+  imgState={mode:"existing",url:url,blob:null,name:"Current cover",size:0,oldUrl:url};
+  $("previewImg").src=url;$("dzName").textContent="Current cover photo";
+  $("dropZone").classList.add("has");$("imgStats").style.display="none";
+}
+function bucketPath(url){
+  if(!url)return null;
+  const marker="/object/public/"+BUCKET+"/";
+  const i=url.indexOf(marker);
+  return i===-1?null:decodeURIComponent(url.slice(i+marker.length).split("?")[0]);
+}
+async function uploadPending(){
+  const ext=imgState.blob.type==="image/webp"?"webp":"jpg";
+  const path="covers/"+uid()+"."+ext;
+  const {error}=await sb.storage.from(BUCKET).upload(path,imgState.blob,{contentType:imgState.blob.type,upsert:false});
+  if(error){
+    if(/bucket/i.test(error.message||""))throw new Error("Image storage isn't set up yet — run the SQL setup that creates the article-images bucket.");
+    throw new Error(error.message||"Image upload failed.");
+  }
+  return {url:sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl,path:path};
+}
+async function removeStored(url){
+  const p=bucketPath(url);if(!p||!sb)return;
+  try{await sb.storage.from(BUCKET).remove([p]);}catch(e){}
+}
+function resetForm(){
+  if(imgState.url&&imgState.url.startsWith("blob:"))URL.revokeObjectURL(imgState.url);
+  editingId=null;imgState={mode:"none",url:null,blob:null,name:"",size:0,oldUrl:null};
+  $("pTitle").value="";$("pExcerpt").value="";$("pBody").value="";$("pCat").selectedIndex=0;
+  $("dropZone").classList.remove("has");$("imgStats").style.display="none";$("fileInput").value="";
+  $("formHeading").textContent="Publish a new story";$("publishBtn").textContent="Publish story";
+  $("cancelEditBtn").style.display="none";$("editingNote").style.display="none";clearMsg("pubMsg");
+}
+function cancelEdit(){resetForm();toast("Editing cancelled");}
+function editArticle(id){
+  if(!isAdmin||!validId(id))return;
+  const a=dbArticles.find(x=>x.id===id);if(!a)return;
+  resetForm();editingId=id;
+  $("pTitle").value=a.title;$("pExcerpt").value=a.excerpt;$("pBody").value=a.body;
+  const opts=Array.from($("pCat").options);const ix=opts.findIndex(o=>o.value===a.category||o.text===a.category);
+  $("pCat").selectedIndex=ix>=0?ix:0;
+  imgState.oldUrl=a.image_url||null;
+  if(a.image_url)showExistingImage(a.image_url);
+  $("formHeading").textContent="Edit story";$("publishBtn").textContent="Save changes";
+  $("cancelEditBtn").style.display="inline-block";$("editingNote").style.display="block";
+  document.querySelector("#adminPanel .panel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ================= publishing ================= */
+async function publishArticle(){
+  if(!isAdmin){toast("Admin access required");return;}
+  if(!sb){msg("pubMsg","No connection to Supabase — check your internet and reload.","err");return;}
+  clearMsg("pubMsg");
+  const title=sanitize($("pTitle").value,140),category=$("pCat").value,
+        excerpt=sanitize($("pExcerpt").value,280),body=$("pBody").value.trim().slice(0,50000);
+  if(!title||!excerpt||!body){msg("pubMsg","Title, excerpt and body are all required.","err");return;}
+  const btn=$("publishBtn");btn.disabled=true;
+  let uploadedPath=null;
+  const oldUrl=imgState.oldUrl;
+  try{
+    let imageUrl=null;
+    if(imgState.mode==="new"){
+      btn.textContent="Uploading photo…";
+      const up=await uploadPending();uploadedPath=up.path;imageUrl=up.url;
+    }else if(imgState.mode==="existing"){imageUrl=oldUrl;}
+    btn.textContent=editingId?"Saving…":"Publishing…";
+    let error;
+    if(editingId){
+      ({error}=await sb.from("articles").update({title,category,excerpt,body,image_url:imageUrl}).eq("id",editingId));
+    }else{
+      const {data:prof}=await sb.from("profiles").select("display_name").eq("id",currentUser.id).single();
+      ({error}=await sb.from("articles").insert({title,category,excerpt,body,image_url:imageUrl,author_name:(prof&&prof.display_name)||"KCJ Editor"}));
+    }
+    if(error){
+      if(uploadedPath){try{await sb.storage.from(BUCKET).remove([uploadedPath]);}catch(e){}}
+      if(/image_url|column/i.test(error.message||""))throw new Error("The database is missing the image_url column — run the latest SQL setup in Supabase.");
+      throw new Error(error.message||"Save failed.");
+    }
+    if(oldUrl&&oldUrl!==imageUrl)await removeStored(oldUrl);
+    const wasEditing=!!editingId;
+    resetForm();
+    msg("pubMsg",wasEditing?"Changes saved.":"Story published.","ok");
+    toast(wasEditing?"Story updated":"Story published — it's live");
+    await loadArticles();renderAdminList();
+  }catch(e){msg("pubMsg",e.message||"Something went wrong.","err");}
+  finally{btn.disabled=false;btn.textContent=editingId?"Save changes":"Publish story";}
+}
+
+/* ================= manage list ================= */
+function renderAdminList(){
+  const el=$("adminList");
+  const q=($("mgrSearch").value||"").toLowerCase();
+  const live=dbArticles.filter(a=>!a.deleted_at),trash=dbArticles.filter(a=>a.deleted_at);
+  $("cntLive").textContent=live.length+" live";$("cntTrash").textContent=trash.length+" trashed";
+  const rows=dbArticles.filter(a=>!q||a.title.toLowerCase().includes(q));
+  if(!dbArticles.length){
+    el.innerHTML="<p style='color:var(--muted);font-size:.87rem'>Nothing published yet. The homepage is showing the <b style='color:var(--cyan)'>sample edition</b> — publish your first story on the left and it takes over instantly.</p>";return;
+  }
+  if(!rows.length){el.innerHTML="<p style='color:var(--muted);font-size:.87rem'>No titles match that filter.</p>";return;}
+  el.innerHTML=rows.map(a=>{
+    if(!validId(a.id))return "";
+    const trashed=!!a.deleted_at;
+    const acts=trashed
+      ?"<button class='btn btn-sm btn-warn' onclick=\"restoreArticle('"+esc(a.id)+"')\">Restore</button><button class='btn btn-sm btn-danger' onclick=\"hardDeleteArticle('"+esc(a.id)+"')\">Delete forever</button>"
+      :"<button class='btn btn-sm' onclick=\"editArticle('"+esc(a.id)+"')\">Edit</button><button class='btn btn-sm btn-danger' onclick=\"trashArticle('"+esc(a.id)+"')\">Trash</button>";
+    return "<div class='admin-list-item"+(trashed?" trashed":"")+"'><img loading='lazy' src='"+esc(coverFor(a))+"' alt=''>"
+      +"<span class='t'><span class='ttl'>"+esc(a.title)+(trashed?"<span class='trash-tag'>TRASHED</span>":"")+"</span>"
+      +"<span class='sub'>"+esc(a.category)+" · "+fmtDate(a.created_at)+(a.image_url?" · photo":"")+"</span></span>"
+      +"<span class='acts'>"+acts+"</span></div>";
+  }).join("");
+}
+async function trashArticle(id){
+  if(!isAdmin||!validId(id)||!sb)return;
+  const {error}=await sb.from("articles").update({deleted_at:new Date().toISOString()}).eq("id",id);
+  if(error){toast(error.message);return;}
+  if(editingId===id)resetForm();
+  await loadArticles();renderAdminList();
+  toast("Moved to trash","Undo",()=>restoreArticle(id,true));
+}
+async function restoreArticle(id,silent){
+  if(!isAdmin||!validId(id)||!sb)return;
+  const {error}=await sb.from("articles").update({deleted_at:null}).eq("id",id);
+  if(error){toast(error.message);return;}
+  await loadArticles();renderAdminList();
+  if(!silent)toast("Story restored");
+}
+async function hardDeleteArticle(id){
+  if(!isAdmin||!validId(id)||!sb)return;
+  if(!confirm("PERMANENTLY delete this story and its photo? This cannot be undone."))return;
+  const a=dbArticles.find(x=>x.id===id);
+  const {error}=await sb.from("articles").delete().eq("id",id);
+  if(error){toast(error.message);return;}
+  if(a&&a.image_url)await removeStored(a.image_url);
+  if(editingId===id)resetForm();
+  await loadArticles();renderAdminList();toast("Permanently deleted");
+}
+
+/* ================= auth ================= */
+const RATE={attempts:[],max:5,windowMs:60000};
+function rateLimited(){const now=Date.now();RATE.attempts=RATE.attempts.filter(t=>now-t<RATE.windowMs);if(RATE.attempts.length>=RATE.max)return true;RATE.attempts.push(now);return false;}
+function scorePassword(p){
+  let s=0;if(p.length>=8)s++;if(p.length>=12)s++;
+  if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p))s++;if(/[^A-Za-z0-9]/.test(p))s++;
+  const colors=["#ff5d5d","#fb923c","#fbbf24","#a3e635","#6ee7a0"];
+  const bar=$("pwBar");bar.style.width=Math.min(100,s*20)+"%";bar.style.background=colors[Math.min(s,4)];
+  $("pwHint").textContent=p.length===0?"Use 8+ characters with letters and numbers.":s<=2?"Weak — add length, capitals, numbers or symbols.":s<=3?"Okay — could be stronger.":"Strong password ✓";
+}
+function openModal(which){closeModals();$(which+"Overlay").classList.add("open");document.body.style.overflow="hidden";}
+function closeModals(){document.querySelectorAll(".overlay").forEach(o=>o.classList.remove("open"));document.body.style.overflow="";["loginMsg","signupMsg"].forEach(clearMsg);}
+document.querySelectorAll(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)closeModals();}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModals();});
+async function doSignup(){
+  clearMsg("signupMsg");
+  if(!sb){msg("signupMsg","No connection to Supabase — check your internet and reload.","err");return;}
+  const name=sanitize($("suName").value,40),email=sanitize($("suEmail").value,254),pass=$("suPass").value;
+  if(!name||name.length<2){msg("signupMsg","Please enter a display name (2+ characters).","err");return;}
+  if(!EMAIL_RE.test(email)){msg("signupMsg","Please enter a valid email address.","err");return;}
+  if(pass.length<8){msg("signupMsg","Password must be at least 8 characters.","err");return;}
+  if(rateLimited()){msg("signupMsg","Too many attempts — wait a minute and try again.","err");return;}
+  const b=$("signupSubmit");b.disabled=true;b.textContent="Creating account…";
+  try{
+    const {data,error}=await sb.auth.signUp({email,password:pass,options:{data:{display_name:name}}});
+    if(error)throw error;
+    if(data.session){closeModals();toast("Welcome, "+name+"!");await refreshSession();}
+    else msg("signupMsg","Account created! Check your email to confirm, then log in.","ok");
+  }catch(e){msg("signupMsg",e.message||"Signup failed. Try again later.","err");}
+  finally{b.disabled=false;b.textContent="Sign up";}
+}
+async function doLogin(){
+  clearMsg("loginMsg");
+  if(!sb){msg("loginMsg","No connection to Supabase — check your internet and reload.","err");return;}
+  const email=sanitize($("liEmail").value,254),pass=$("liPass").value;
+  if(!EMAIL_RE.test(email)||!pass){msg("loginMsg","Enter a valid email and password.","err");return;}
+  if(rateLimited()){msg("loginMsg","Too many attempts — wait a minute and try again.","err");return;}
+  const b=$("loginSubmit");b.disabled=true;b.textContent="Logging in…";
+  try{
+    const {error}=await sb.auth.signInWithPassword({email,password:pass});
+    if(error)throw error;
+    closeModals();await refreshSession();await loadArticles();renderAdminList();
+    toast(isAdmin?"Logged in as Admin":"Welcome back!");
+  }catch(e){msg("loginMsg",e.message||"Login failed.","err");}
+  finally{b.disabled=false;b.textContent="Log in";}
+}
+async function logout(){if(sb)await sb.auth.signOut();await refreshSession();await loadArticles();showHome();toast("Logged out");}
+async function refreshSession(){
+  currentUser=null;isAdmin=false;
+  if(sb){
+    try{
+      const {data:{user}}=await sb.auth.getUser();
+      currentUser=user;
+      if(user){const {data:prof}=await sb.from("profiles").select("role").eq("id",user.id).single();isAdmin=!!(prof&&prof.role==="admin");}
+    }catch(e){}
+  }
+  if(currentUser){
+    $("loginBtn").style.display="none";$("signupBtn").style.display="none";
+    $("userChip").style.display="flex";$("userEmail").textContent=currentUser.email;
+    $("roleBadge").style.display=isAdmin?"inline-block":"none";
+    $("adminLink").style.display=isAdmin?"inline":"none";
+  }else{
+    $("loginBtn").style.display="inline-block";$("signupBtn").style.display="inline-block";
+    $("userChip").style.display="none";$("adminLink").style.display="none";
+    if($("adminPanel").style.display==="block")showHome();
+  }
+}
+
+/* ================= data ================= */
+async function loadArticles(){
+  dbOk=false;dbArticles=[];
+  if(sb){
+    try{
+      const {data,error}=await sb.from("articles").select("*").order("created_at",{ascending:false});
+      if(!error){dbOk=true;dbArticles=data||[];}
+    }catch(e){}
+  }
+  refreshHome();
+}
+
+/* ================= clocks / reveal / wiring ================= */
+function updateClocks(){
+  try{
+    const t=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Africa/Kampala"}).format(new Date());
+    $("navClock").textContent="KAMPALA "+t;$("heroClock").textContent=t;
+  }catch(e){}
+}
+setInterval(updateClocks,30000);
+if("IntersectionObserver" in window){
+  revealObs=new IntersectionObserver(entries=>{entries.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");revealObs.unobserve(en.target);}});},{threshold:0.1});
+}
+let searchTimer=null;
+$("searchInput").addEventListener("input",e=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{filters.q=e.target.value.trim();renderGrid();},120);});
+$("sortSelect").addEventListener("change",e=>{filters.sort=e.target.value;renderGrid();});
+$("mgrSearch").addEventListener("input",()=>renderAdminList());
+const dz=$("dropZone");
+dz.addEventListener("click",e=>{if(e.target.closest("#replaceImgBtn")||e.target.closest("#removeImgBtn"))return;pickFile();});
+dz.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pickFile();}});
+["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("drag");}));
+["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("drag");}));
+dz.addEventListener("drop",e=>handleFiles(e.dataTransfer.files));
+$("fileInput").addEventListener("change",e=>handleFiles(e.target.files));
+$("replaceImgBtn").addEventListener("click",e=>{e.stopPropagation();pickFile();});
+$("removeImgBtn").addEventListener("click",e=>{e.stopPropagation();removeImage();});
+
+(async function init(){
+  updateClocks();
+  await refreshSession();
+  await loadArticles();
+  booted=true;
+  const pid=new URLSearchParams(location.search).get("article");
+  if(pid&&validId(pid))openArticle(pid);
+})();
+if(sb)sb.auth.onAuthStateChange(async()=>{await refreshSession();if(booted){await loadArticles();renderAdminList();}});
+</script>
+</body>
+</html>
